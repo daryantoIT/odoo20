@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="web.WithSearch">
+    <t t-set="searchParams" t-value="this.getSearchParams()"/>
+    <t t-call-slot="default"
+      context="searchParams.context"
+      domain="searchParams.domain"
+      groupBy="searchParams.groupBy"
+      orderBy="searchParams.orderBy"
+      display="searchParams.display"/>
+  </t>
+
+</templates>
