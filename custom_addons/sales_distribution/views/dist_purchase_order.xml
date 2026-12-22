@@ -1,0 +1,12 @@
+<odoo>
+  <record id="dist_purchase_order_action" model="ir.actions.act_window">
+    <field name="name">Purchase Order</field>
+    <field name="res_model">dist.purchase.order</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="dist_menu_root" name="Distribution"/>
+  <menuitem id="dist_menu_purchase_order" name="Purchase Order"
+            parent="dist_menu_root"
+            action="dist_purchase_order_action"/>
+</odoo>
