@@ -1,3 +1,5 @@
+import string
+
 from odoo import models, fields,api
 from odoo.exceptions import ValidationError
 
@@ -25,6 +27,15 @@ class RetailOrder(models.Model):
     def _compute_points(self):
         for rec in self:
             rec.points_earned_compute = sum(rec.line_ids.mapped('subtotal')) // 10000
+
+    state = fields.Selection([('new', 'New'), ('confirmed', 'Confirmed')],
+                              string='Status',default='new',required=True,index=True)
+
+    def action_confirm(self):
+        self.state = 'confirmed'
+
+    def action_reset(self):
+        self.state = 'new'
 
 class RetailOrderLine(models.Model):
     _name = 'retail.order.line'

@@ -8,8 +8,10 @@ class RetailProduct(models.Model):
     # id = fields.Integer("ID", auto_increment=True, readonly=True,required=True)
     name = fields.Char(string="Name", required=True)
     price = fields.Float(string="Price")
-
+    stock = fields.Float(string="Stock")
+    quantity = fields.Integer(string="Quantity")
     code = fields.Char(string="Code")
-# tambahkan di class RetailProduct
-    tag_ids = fields.Many2many(
-        'retail.tag', string='Tag')
+
+    tag_ids=fields.Many2many(
+        "retail.tag",string="Tag"
+    )

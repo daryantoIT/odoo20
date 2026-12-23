@@ -15,6 +15,11 @@
     <field name="model">retail.order</field>
     <field name="arch" type="xml">
       <form>
+        <header>
+        <button name="action_reset" type="object" string="Reset" invisible="state == 'new'"/>
+        <button name="action_confirm" type="object" string="Confirm" invisible="state == 'confirmed'" class="btn-primary"/>
+        <field name="state" widget="statusbar"/>
+      </header>
         <sheet>
           <group>
             <field name="name"/>
