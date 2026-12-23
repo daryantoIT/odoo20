@@ -44,20 +44,17 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/>
-<!--                <field name="customer_id"/>-->
+                <field name="customer_id"/>
                 <filter name="low_stock"
                         string="stock menipis"
                         domain="[('stock', '&lt;', 5)]"/>
                 <filter name="over_stock"
                         string="stock over"
-                        domain="[('stock', '>', 500)]"/>
-              <group>
-<!--                <filter name="by_customer"-->
-<!--                        string="Customer"-->
-<!--                        context="{'group_by': 'customer_id'}"/>-->
-                  <filter name="by_tag"
-                        string="Tag"
-                        context="{'group_by': 'tag_ids'}"/>
+                        domain="[('stock', '>', 5)]"/>
+              <group string="Group By">
+                <filter name="by_category"
+                        string="Kategori"
+                        context="{'group_by': 'category'}"/>
               </group>
             </search>
         </field>

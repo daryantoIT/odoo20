@@ -11,6 +11,15 @@ class DistPurchaseOrder(models.Model):
         'dist.purchase.order.line', 'purchase_order_id',
         string='Item')
 
+    state = fields.Selection([('new', 'New'), ('confirmed', 'Confirmed')],
+                             string='Status', default='new', required=True, index=True)
+
+    def action_confirm(self):
+        self.state = 'confirmed'
+
+    def action_reset(self):
+        self.state = 'new'
+
 
 class DistPurchaseOrderLine(models.Model):
     _name = 'dist.purchase.order.line'
