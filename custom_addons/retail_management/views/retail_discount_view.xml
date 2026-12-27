@@ -15,31 +15,23 @@
     <field name="arch" type="xml">
       <form>
         <sheet>
-          <group>
-            <field name="name"/>
-            <field name="percent"/>
-            <field name="description"/>
-          </group>
-          <notebook>
-            <page string="Detail">
-              <field name="line_ids">
-                <list editable="bottom">
-                  <field name="order_id"/>
-                  <field name="product_id"/>
-                  <field name="qty"/>
-                  <field name="price_unit"/>
-                  <field name="subtotal"/>
-                </list>
-              </field>
-            </page>
-          </notebook>
+            <group>
+                <group>
+                    <field name="name"/>
+                    <field name="percent"/>
+                </group>
+                <group>
+                    <field name="description"/>
+                </group>
+            </group>
         </sheet>
-      </form>
+        <footer/>
+        </form>
     </field>
   </record>
   <record id="retail_discount_list" model="ir.ui.view">
-        <field name="name">retail.product.list</field>
-        <field name="model">retail.product</field>
+        <field name="name">retail.discount.list</field>
+        <field name="model">retail.discount</field>
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
