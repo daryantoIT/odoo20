@@ -15,3 +15,8 @@ class RetailProduct(models.Model):
     tag_ids=fields.Many2many(
         "retail.tag",string="Tag"
     )
+
+    cost_price = fields.Float(
+        'Harga Modal',
+        groups='retail_management.group_retail_manager')
+    

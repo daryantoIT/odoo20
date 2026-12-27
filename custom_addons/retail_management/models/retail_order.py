@@ -5,9 +5,10 @@ from odoo.exceptions import ValidationError
 
 class RetailOrder(models.Model):
     _name = 'retail.order'
+    _inherit = ['mail.thread']
     _description = 'Transaksi Retail'
 
-    name = fields.Char('No. Order', required=True)
+    name = fields.Char('No. Order', required=True,tracking=True)
     customer_id = fields.Many2one(
         'retail.customer', string='Pelanggan')
     line_ids = fields.One2many(
@@ -33,6 +34,8 @@ class RetailOrder(models.Model):
 
     def action_confirm(self):
         self.state = 'confirmed'
+        if time.now().hour()>15:
+            raise ValidationError("Tidak boleh validasi lebih dari jam 3 sore")
 
     def action_reset(self):
         self.state = 'new'

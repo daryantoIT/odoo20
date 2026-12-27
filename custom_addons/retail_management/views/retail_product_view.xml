@@ -8,6 +8,7 @@
                 <field name="code"/>
                 <field name="quantity"/>
                 <field name="price"/>
+                <field name="cost_price"/>
                 <field name="stock"
                     decoration-danger="stock &lt; 5"
                     decoration-success="stock >500"/>
@@ -27,7 +28,7 @@
                     <group>
                         <field name="quantity"/>
                         <field name="price"/>
-
+                        <field name="cost_price"/>
                     </group>
                     <group>
                         <field name="stock"/>
