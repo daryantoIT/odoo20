@@ -11,6 +11,7 @@
         'views/retail_order_view.xml',
         'views/retail_product_view.xml',
         'views/retail_discount_view.xml',
+        'views/retail_customer_view.xml',
     ],
     'application': True,
     'installable': True,

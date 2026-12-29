@@ -1,5 +1,4 @@
 import string
-from datetime import datetime
 from odoo import models, fields,api
 from odoo.exceptions import ValidationError
 
@@ -34,11 +33,18 @@ class RetailOrder(models.Model):
 
     def action_confirm(self):
         self.state = 'confirmed'
-        if time.now().hour()>15:
-            raise ValidationError("Tidak boleh validasi lebih dari jam 3 sore")
+        # if time.hour>15:
+        #     raise ValidationError("Tidak boleh validasi lebih dari jam 3 sore")
 
     def action_reset(self):
         self.state = 'new'
+
+    subtotal = fields.Float(string='Subtotal',compute='_compute_subtotal', store=True)
+
+    @api.depends('line_ids.subtotal')
+    def _compute_subtotal(self):
+        for rec in self:
+            rec.subtotal = sum(rec.line_ids.mapped('subtotal'))
 
 class RetailOrderLine(models.Model):
     _name = 'retail.order.line'

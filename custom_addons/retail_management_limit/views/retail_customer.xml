@@ -1,0 +1,12 @@
+<odoo>
+    <record id="retail_customer_form_limit" model="ir.ui.view">
+        <field name="name">retail.customer.form.limit</field>
+        <field name="model">retail.customer</field>
+        <field name="inherit_id" ref="retail_management.retail_customer_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="retail_credit_limit"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

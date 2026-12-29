@@ -26,7 +26,17 @@
             <field name="name" readonly="state !='new'"/>
             <field name="customer_id" readonly="state !='new'"/>
             <field name="points_earned" readonly="state !='new'"/>
-            <field name="points_earned_compute" readonly="state !='new'"/>
+            <field name="points_earned_compute" readonly="state !='new'"
+                   groups="!retail_management.group_retail_manager"/>
+            <field name="points_earned_compute" readonly="false"
+                   groups="retail_management.group_retail_manager"/>
+          </group>
+          <group groups="retail_management.group_retail_manager">
+            <field name="create_uid"/>
+            <field name="create_date"/>
+            <field name="write_uid"/>
+            <field name="write_date"/>
+            <field name="subtotal"/>
           </group>
           <notebook>
             <page string="Detail">
